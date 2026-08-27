@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Madam Jiii (Laddo)! 🎉</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background: linear-gradient(160deg, #1b0b2e 0%, #3d1057 40%, #6a1b6d 75%, #a3246b 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    text-align: center;
+    padding-bottom: 50px;
+  }
+
+  /* ---------- confetti canvas ---------- */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  /* ---------- floating balloons ---------- */
+  .balloons { position: fixed; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+  .balloon {
+    position: absolute;
+    bottom: -140px;
+    width: 42px; height: 54px;
+    border-radius: 50% 50% 48% 48%;
+    opacity: .65;
+    animation: rise linear infinite;
+  }
+  .balloon::after {
+    content:''; position:absolute; top:100%; left:50%;
+    width:1px; height:70px; background:rgba(255,255,255,.35);
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) translateX(0); }
+    50%  { transform: translateY(-55vh) translateX(25px); }
+    100% { transform: translateY(-115vh) translateX(-15px); }
+  }
+
+  /* ---------- content ---------- */
+  .wrap { position: relative; z-index: 5; padding: 34px 18px 0; }
+
+  .cake { font-size: 60px; animation: bounce 2s ease-in-out infinite; display:inline-block; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  h2.small {
+    font-size: 15px; letter-spacing: 4px; text-transform: uppercase;
+    color: #ffd9f2; margin: 10px 0 4px; font-weight: 500;
+  }
+
+  h1 {
+    font-size: clamp(34px, 11vw, 68px);
+    line-height: 1.05;
+    background: linear-gradient(90deg,#ffe259,#ff8ab5,#8be9ff,#ffe259);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 6s linear infinite;
+    margin: 6px 0;
+    text-shadow: 0 0 30px rgba(255,150,220,.25);
+  }
+  @keyframes shine { to { background-position: 300% 0; } }
+
+  .name {
+    font-size: clamp(26px, 9vw, 52px);
+    font-weight: 800;
+    margin: 12px 0 6px;
+    color: #fff;
+    text-shadow: 0 0 18px #ff6ec7, 0 0 40px #ff6ec7;
+    animation: glow 2.2s ease-in-out infinite alternate;
+  }
+  @keyframes glow { to { text-shadow: 0 0 26px #ffd166, 0 0 60px #ff6ec7; } }
+
+  .tag { font-size: 15px; color: #ffe9fb; opacity:.85; margin-bottom: 26px; }
+
+  /* ---------- photo slider ---------- */
+  .frame {
+    max-width: 340px; margin: 0 auto;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 22px;
+    padding: 12px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.45);
+  }
+  .slider { position: relative; width: 100%; aspect-ratio: 3/4; border-radius: 15px; overflow: hidden; }
+  .slider img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transform: scale(1.08);
+    transition: opacity 1s ease, transform 5s ease;
+  }
+  .slider img.on { opacity: 1; transform: scale(1); }
+
+  .dots { margin-top: 12px; display: flex; gap: 8px; justify-content: center; }
+  .dots span {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: rgba(255,255,255,.35); cursor: pointer; transition: .3s;
+  }
+  .dots span.on { background: #ffd166; transform: scale(1.35); }
+
+  /* ---------- grid of all photos ---------- */
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 12px; max-width: 500px; margin: 34px auto 0;
+  }
+  .grid img {
+    width: 100%; aspect-ratio: 1/1; object-fit: cover;
+    border-radius: 16px; border: 2px solid rgba(255,255,255,.25);
+    box-shadow: 0 8px 22px rgba(0,0,0,.4);
+    transition: transform .35s;
+  }
+  .grid img:active { transform: scale(.95); }
+
+  /* ---------- message card ---------- */
+  .msg {
+    max-width: 480px; margin: 34px auto 0;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px; padding: 24px 20px;
+    backdrop-filter: blur(8px);
+    font-size: 16px; line-height: 1.75; color: #fff5fd;
+  }
+  .msg h3 { font-size: 20px; margin-bottom: 12px; color: #ffd166; }
+
+  .btn {
+    display: inline-block; margin: 30px auto 0;
+    padding: 15px 38px; font-size: 17px; font-weight: 700;
+    border: none; border-radius: 40px; cursor: pointer;
+    color: #4a0d3d;
+    background: linear-gradient(90deg,#ffd166,#ff8ab5);
+    box-shadow: 0 10px 26px rgba(255,120,190,.45);
+    transition: transform .2s;
+  }
+  .btn:active { transform: scale(.94); }
+
+  footer { margin-top: 34px; font-size: 13px; color: rgba(255,255,255,.6); }
+
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(4, 1fr); max-width: 780px; }
+    .frame { max-width: 380px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+<div class="balloons" id="balloons"></div>
+
+<div class="wrap">
+  <div class="cake">🎂</div>
+  <h2 class="small">Wishing a very special</h2>
+  <h1>Happy Birthday</h1>
+  <div class="name">Madam Jiii (Laddo)</div>
+  <p class="tag">🎈 Another year of shine, smiles &amp; sweetness 🎈</p>
+
+  <!-- Photo slider -->
+  <div class="frame">
+    <div class="slider" id="slider">
+      <img class="on" src="https://www.genspark.ai/api/files/s/H4QG88D3" alt="Laddo 1">
+      <img src="https://www.genspark.ai/api/files/s/CGwFBwXd" alt="Laddo 2">
+      <img src="https://www.genspark.ai/api/files/s/Kc3aNP3V" alt="Laddo 3">
+      <img src="https://www.genspark.ai/api/files/s/IkF0K09l" alt="Laddo 4">
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- All photos grid -->
+  <div class="grid">
+    <img src="https://www.genspark.ai/api/files/s/H4QG88D3" alt="memory 1">
+    <img src="https://www.genspark.ai/api/files/s/CGwFBwXd" alt="memory 2">
+    <img src="https://www.genspark.ai/api/files/s/Kc3aNP3V" alt="memory 3">
+    <img src="https://www.genspark.ai/api/files/s/IkF0K09l" alt="memory 4">
+  </div>
+
+  <!-- Message -->
+  <div class="msg">
+    <h3>✨ A Little Note For You ✨</h3>
+    <p>
+      Happy Birthday, <b>Madam Jiii (Laddo)</b>! 🎉<br><br>
+      May this year bring you loads of happiness, good health, big success and
+      all the little things that make you smile. Keep laughing, keep glowing and
+      keep being the wonderful person you are.<br><br>
+      Have the sweetest day ever — you deserve it! 🍰🎁💫
+    </p>
+  </div>
+
+  <button class="btn" onclick="party()">🎊 Tap for Confetti 🎊</button>
+
+  <footer>Made with 💛 &nbsp;•&nbsp; Happy Birthday Laddo</footer>
+</div>
+
+<script>
+/* ---------------- CONFETTI ---------------- */
+const cv = document.getElementById('confetti');
+const ctx = cv.getContext('2d');
+let W, H, bits = [];
+const COLORS = ['#ffd166','#ff6ec7','#8be9ff','#7bed9f','#ffffff','#ff9f43','#c56cf0'];
+
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+size();
+addEventListener('resize', size);
+
+function makeBit(burst){
+  return {
+    x: burst ? W/2 : Math.random()*W,
+    y: burst ? H*0.55 : -20 - Math.random()*H,
+    r: 4 + Math.random()*6,
+    c: COLORS[Math.floor(Math.random()*COLORS.length)],
+    vx: burst ? (Math.random()-0.5)*11 : (Math.random()-0.5)*1.6,
+    vy: burst ? -(4+Math.random()*9) : 1.6+Math.random()*2.8,
+    rot: Math.random()*Math.PI,
+    vr: (Math.random()-0.5)*0.25,
+    shape: Math.random() > .5 ? 'rect' : 'circle'
+  };
+}
+
+/* gentle continuous rain */
+for (let i=0;i<90;i++) bits.push(makeBit(false));
+
+/* burst on demand */
+function party(){
+  for (let i=0;i<140;i++) bits.push(makeBit(true));
+}
+
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  for (let i=bits.length-1;i>=0;i--){
+    const b = bits[i];
+    b.vy += 0.045;          // gravity
+    b.x  += b.vx;
+    b.y  += b.vy;
+    b.rot += b.vr;
+
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.rot);
+    ctx.fillStyle = b.c;
+    if (b.shape === 'rect') ctx.fillRect(-b.r/2, -b.r, b.r, b.r*2);
+    else { ctx.beginPath(); ctx.arc(0,0,b.r*0.6,0,7); ctx.fill(); }
+    ctx.restore();
+
+    if (b.y > H + 40){
+      if (bits.length > 90) bits.splice(i,1);   // remove burst extras
+      else { Object.assign(b, makeBit(false)); } // recycle the rain
+    }
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* welcome burst */
+setTimeout(party, 500);
+setTimeout(party, 1600);
+
+/* ---------------- BALLOONS ---------------- */
+const bc = ['#ff6ec7','#ffd166','#8be9ff','#7bed9f','#c56cf0','#ff9f43'];
+const bWrap = document.getElementById('balloons');
+for (let i=0;i<9;i++){
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  b.style.left = Math.random()*95 + '%';
+  b.style.background = bc[i % bc.length];
+  b.style.animationDuration = (11 + Math.random()*9) + 's';
+  b.style.animationDelay = (Math.random()*10) + 's';
+  const s = 0.7 + Math.random()*0.8;
+  b.style.transformOrigin = 'bottom center';
+  b.style.width = 42*s + 'px';
+  b.style.height = 54*s + 'px';
+  bWrap.appendChild(b);
+}
+
+/* ---------------- PHOTO SLIDER ---------------- */
+const slides = document.querySelectorAll('#slider img');
+const dotBox = document.getElementById('dots');
+let idx = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('span');
+  if (i === 0) d.className = 'on';
+  d.onclick = () => show(i);
+  dotBox.appendChild(d);
+});
+const dots = dotBox.children;
+
+function show(n){
+  slides[idx].classList.remove('on');
+  dots[idx].classList.remove('on');
+  idx = (n + slides.length) % slides.length;
+  slides[idx].classList.add('on');
+  dots[idx].classList.add('on');
+}
+let timer = setInterval(() => show(idx+1), 3500);
+
+/* swipe support for mobile */
+let sx = 0;
+const sl = document.getElementById('slider');
+sl.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+sl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 40){
+    clearInterval(timer);
+    show(idx + (dx < 0 ? 1 : -1));
+    timer = setInterval(() => show(idx+1), 3500);
+  }
+}, {passive:true});
+
+/* tap anywhere for a small burst */
+document.body.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') for (let i=0;i<25;i++) bits.push(makeBit(true));
+});
+</script>
+</body>
+</html>
